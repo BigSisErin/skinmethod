@@ -400,6 +400,18 @@
       .card-item { flex: 1 1 100%; max-width: 280px; }
     }
     @media (max-width: 480px) { .nav-links { display: none; } }
+    /* ── DOCUMENTS MENU ── */
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .docs-menu { position: relative; font-family: var(--ff-body); }
+    .docs-menu summary { list-style: none; cursor: pointer; white-space: nowrap; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text); border: 1.5px solid var(--text); padding: 7px 12px; }
+    .docs-menu summary::-webkit-details-marker { display: none; }
+    .docs-panel { position: absolute; right: 0; top: calc(100% + 10px); width: min(300px, calc(100vw - 40px)); background: #fff; box-shadow: 0 10px 30px rgba(59,35,32,0.18); }
+    .docs-panel a { display: block; padding: 14px 18px; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(59,35,32,0.12); }
+    .docs-panel a:hover, .docs-panel a:focus-visible { background: #F4D0B0; }
+    .docs-panel a span { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; overflow-wrap: anywhere; }
+    .docs-panel p { padding: 10px 18px; font-size: 11px; color: var(--text); }
+    @media (max-width: 1100px) { .nav-links { gap: 14px; } .nav-links a { font-size: 10px; letter-spacing: .04em; } }
+    @media (max-width: 860px) { .nav-links { display: none; } }
   </style>
 </head>
 <body>
@@ -407,16 +419,27 @@
   <!-- NAV -->
   <nav>
     <span class="nav-project">S·K·I·N· Method / Brand Hub</span>
-    <div class="nav-links">
-      <a href="#downloads">Downloads</a>
-      <a href="#logo">Logo</a>
-      <a href="#social">Social</a>
-      <a href="#tagline">Tagline</a>
-      <a href="#color">Color</a>
-      <a href="#type">Type</a>
-      <a href="#stickers">Stickers</a>
-      <a href="#backdrop">Backdrop</a>
-      <a href="#cards">Cards</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#downloads">Downloads</a>
+        <a href="#logo">Logo</a>
+        <a href="#social">Social</a>
+        <a href="#tagline">Tagline</a>
+        <a href="#color">Color</a>
+        <a href="#type">Type</a>
+        <a href="#stickers">Stickers</a>
+        <a href="#backdrop">Backdrop</a>
+        <a href="#cards">Cards</a>
+      </div>
+      <details class="docs-menu">
+        <summary>Documents <span aria-hidden="true">▾</span></summary>
+        <div class="docs-panel">
+          <a href="https://drive.google.com/drive/folders/1jrhI_EZC5R7p4pgQHIbSg7G5VBrr-1tf?usp=sharing" target="_blank" rel="noopener">To sign ↗<span>Proposals and contracts waiting on you</span></a>
+          <a href="https://drive.google.com/drive/folders/1Oy65lj4UfdOYPScvPEaDXp9vSxljMhCm?usp=sharing" target="_blank" rel="noopener">Signed ↗<span>Your copies, to download or print</span></a>
+          <a href="mailto:erin@bigsiscreativestudio.com?subject=Signed%3A%20S.K.I.N.%20Method%20agreement&amp;body=Hi%20Erin%2C%20the%20signed%20copy%20is%20attached.%0A%0A(Remember%20to%20attach%20the%20file%20before%20sending.)">Email a signed copy<span>Attach it and send to erin@bigsiscreativestudio.com</span></a>
+          <p>Folders open with your S·K·I·N· Gmail accounts.</p>
+        </div>
+      </details>
     </div>
   </nav>
 
@@ -1311,5 +1334,14 @@
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 
+  <script>
+    document.addEventListener('click', function (e) {
+      var m = document.querySelector('.docs-menu');
+      if (m.open && (!m.contains(e.target) || e.target.closest('.docs-panel a'))) m.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') document.querySelector('.docs-menu').open = false;
+    });
+  </script>
 </body>
 </html>
